@@ -1,0 +1,19 @@
+# Multi-stage Dockerfile: build with Maven, run on a slim JRE
+# Stage 1: build
+FROM maven:3.9.5 AS builder
+WORKDIR /workspace
+COPY pom.xml mvnw .
+COPY .mvn .mvn
+# copy sources
+COPY src ./src
+# download dependencies and build the application (skip tests to speed up)
+RUN --mount=type=cache,target=/root/.m2 mvn -B -DskipTests clean package
+
+# Stage 2: runtime
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+# copy the fat jar produced by Spring Boot plugin
+COPY --from=builder /workspace/target/hospital-management.jar /app/hospital-management.jar
+# expose default Spring port (will be overridden by compose env if needed)
+EXPOSE 8086
+ENTRYPOINT ["java","-jar","/app/hospital-management.jar"]

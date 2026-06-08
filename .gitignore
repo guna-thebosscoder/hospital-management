@@ -1,0 +1,14 @@
+# Backend
+hospital-management-backend-main/target/
+hospital-management-backend-main/*.log
+hospital-management-backend-main/logs/
+
+# Frontend
+hospital-management-frontend-main/node_modules/
+hospital-management-frontend-main/build/
+
+# Environment files (keep these local, never push)
+hospital-management-frontend-main/.env
+
+# Mac
+.DS_Store
